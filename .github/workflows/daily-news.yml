@@ -1,0 +1,100 @@
+name: TECH DAILY Briefing & Deploy
+
+on:
+  schedule:
+    # 매일 오전 7시 30분 KST (UTC 22:30)
+    - cron: '30 22 * * *'
+  workflow_dispatch:
+    inputs:
+      skip_generation:
+        description: '뉴스 생성 건너뛰고 웹앱만 재배포'
+        required: false
+        type: boolean
+        default: false
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'public/data/daily-news.json'
+      - 'README.md'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: tech-daily-pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate daily news briefing with Gemini API
+        if: >-
+          (github.event_name == 'schedule') ||
+          (github.event_name == 'workflow_dispatch' && !inputs.skip_generation)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.8-flash' }}
+          LOOKBACK_HOURS: ${{ vars.LOOKBACK_HOURS || '24' }}
+          MAX_ARTICLES: ${{ vars.MAX_ARTICLES || '10' }}
+          INCLUDE_COMMUNITY: ${{ vars.INCLUDE_COMMUNITY || 'true' }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::warning::GEMINI_API_KEY secret is not configured. Skipping generation and keeping existing daily-news.json."
+            exit 0
+          fi
+          npm run generate:news
+
+      - name: Validate generated JSON
+        run: node -e "const d = JSON.parse(require('fs').readFileSync('public/data/daily-news.json','utf8')); if (!Array.isArray(d.articles) || d.articles.length === 0) process.exit(1); console.log('Validated', d.articles.length, 'articles for', d.editionDate);"
+
+      - name: Commit updated daily-news.json
+        if: >-
+          (github.event_name == 'schedule') ||
+          (github.event_name == 'workflow_dispatch' && !inputs.skip_generation)
+        run: |
+          if git diff --quiet public/data/daily-news.json; then
+            echo "No changes in public/data/daily-news.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/daily-news.json
+          git commit -m "chore(news): update daily briefing ($(TZ=Asia/Seoul date +'%Y-%m-%d'))"
+          git push origin main
+
+      - name: Build Vite PWA
+        run: npm run build
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

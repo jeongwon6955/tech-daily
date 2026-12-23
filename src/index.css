@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Newsreader", "Noto Serif KR", Georgia, "Times New Roman", serif;
+  --font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+  --color-paper: var(--td-paper);
+  --color-surface: var(--td-surface);
+  --color-surface-muted: var(--td-surface-muted);
+  --color-ink: var(--td-ink);
+  --color-ink-secondary: var(--td-ink-secondary);
+  --color-ink-tertiary: var(--td-ink-tertiary);
+  --color-rule: var(--td-rule);
+  --color-rule-strong: var(--td-rule-strong);
+  --color-accent: var(--td-accent);
+  --color-accent-soft: var(--td-accent-soft);
+}
+
+:root {
+  --td-paper: #FAF8F4;
+  --td-surface: #FFFFFF;
+  --td-surface-muted: #F2EEE6;
+  --td-ink: #141413;
+  --td-ink-secondary: #4E4C46;
+  --td-ink-tertiary: #7A776F;
+  --td-rule: #E3DDD0;
+  --td-rule-strong: #1C1B18;
+  --td-accent: #B33A2B;
+  --td-accent-soft: #F9EBE9;
+  color-scheme: light;
+}
+
+.dark {
+  --td-paper: #141412;
+  --td-surface: #1C1C19;
+  --td-surface-muted: #24231F;
+  --td-ink: #F2EFE9;
+  --td-ink-secondary: #C5C0B6;
+  --td-ink-tertiary: #8E897E;
+  --td-rule: #2F2E29;
+  --td-rule-strong: #E6E1D7;
+  --td-accent: #DF6655;
+  --td-accent-soft: #2D1B18;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background-color: var(--td-paper);
+    color: var(--td-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--td-paper);
+    color: var(--td-ink);
+    overflow-x: hidden;
+  }
+
+  /* Respect user reading font-size preference */
+  html[data-font-size="large"] {
+    font-size: 17px;
+  }
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.newspaper-double-rule {
+  border-top: 2px solid var(--td-rule-strong);
+  border-bottom: 1px solid var(--td-rule-strong);
+  height: 5px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
