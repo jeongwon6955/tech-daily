@@ -183,53 +183,59 @@ export function Settings({
             </dl>
           )}
 
-          <div className="flex flex-wrap gap-2 pt-1">
+          <div className="space-y-2 pt-1">
             <button
               type="button"
               onClick={onRefresh}
               disabled={refreshing}
-              className="inline-flex flex-1 items-center justify-center gap-1.5 border border-ink bg-ink px-3 py-2 text-[12.5px] font-medium text-paper transition hover:opacity-90 disabled:opacity-50"
+              className="inline-flex w-full items-center justify-center gap-1.5 border border-ink bg-ink px-3 py-2.5 text-[13px] font-medium text-paper transition hover:opacity-90 disabled:opacity-50"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} />
               최신 브리핑 확인
             </button>
-            <button
-              type="button"
-              onClick={() => {
-                onExportSavedJson();
-                setSavedNotice('saved-news.json 저장 완료');
-              }}
-              disabled={settings.bookmarkedArticles.length === 0}
-              className="inline-flex items-center justify-center gap-1 border border-rule px-3 py-2 text-[12.5px] font-medium text-ink transition hover:border-rule-strong disabled:opacity-45"
+            <div
+              className={`grid gap-2 ${
+                settings.bookmarkedArticles.length > 0 ? 'grid-cols-3' : 'grid-cols-2'
+              }`}
             >
-              <Download className="h-3.5 w-3.5" />
-              저장 JSON
-            </button>
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="application/json,.json"
-              className="hidden"
-              onChange={handleImportFile}
-            />
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center justify-center gap-1 border border-rule px-3 py-2 text-[12.5px] font-medium text-ink-secondary transition hover:border-rule-strong hover:text-ink"
-            >
-              <Upload className="h-3.5 w-3.5" />
-              복원
-            </button>
-            {settings.bookmarkedArticles.length > 0 && (
               <button
                 type="button"
-                onClick={() => setConfirmClearOpen(true)}
-                className="inline-flex items-center justify-center gap-1 border border-rule px-3 py-2 text-[12.5px] font-medium text-ink-secondary hover:border-accent hover:text-accent"
+                onClick={() => {
+                  onExportSavedJson();
+                  setSavedNotice('saved-news.json 저장 완료');
+                }}
+                disabled={settings.bookmarkedArticles.length === 0}
+                className="inline-flex items-center justify-center gap-1 border border-rule px-2.5 py-2 text-[12.5px] font-medium text-ink transition hover:border-rule-strong disabled:opacity-45"
               >
-                <Trash2 className="h-3.5 w-3.5" />
-                비우기
+                <Download className="h-3.5 w-3.5 shrink-0" />
+                저장 JSON
               </button>
-            )}
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="application/json,.json"
+                className="hidden"
+                onChange={handleImportFile}
+              />
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="inline-flex items-center justify-center gap-1 border border-rule px-2.5 py-2 text-[12.5px] font-medium text-ink-secondary transition hover:border-rule-strong hover:text-ink"
+              >
+                <Upload className="h-3.5 w-3.5 shrink-0" />
+                복원
+              </button>
+              {settings.bookmarkedArticles.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setConfirmClearOpen(true)}
+                  className="inline-flex items-center justify-center gap-1 border border-rule px-2.5 py-2 text-[12.5px] font-medium text-ink-secondary hover:border-accent hover:text-accent"
+                >
+                  <Trash2 className="h-3.5 w-3.5 shrink-0" />
+                  비우기
+                </button>
+              )}
+            </div>
           </div>
           {savedNotice && (
             <p className="text-[11.5px] font-medium text-accent">{savedNotice}</p>
