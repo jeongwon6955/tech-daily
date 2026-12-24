@@ -24,8 +24,8 @@ export function NewsCard({
   const timeLabel = formatPublishedTime(article.publishedAt);
 
   return (
-    <article className="group border-b border-rule py-4.5 last:border-b-0">
-      <div className="flex items-start gap-3">
+    <article className="group min-w-0 border-b border-rule py-4.5 last:border-b-0">
+      <div className="flex min-w-0 items-start gap-3">
         {typeof rank === 'number' && (
           <span
             className={`mt-0.5 w-6 shrink-0 font-serif text-xl font-bold leading-none tabular-nums ${
@@ -39,7 +39,7 @@ export function NewsCard({
 
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+            <div className="flex min-w-0 flex-wrap items-center gap-1.5 text-[11px]">
               <span className="font-semibold tracking-[0.04em] text-accent uppercase">
                 {category.shortLabel}
               </span>
@@ -62,33 +62,33 @@ export function NewsCard({
             </button>
           </div>
 
-          <Link to={`/news/${encodeURIComponent(article.id)}`} className="block mt-1.5">
+          <Link to={`/news/${encodeURIComponent(article.id)}`} className="mt-1.5 block min-w-0">
             <h3
-              className={`font-serif font-bold tracking-[-0.015em] text-ink transition-colors group-hover:text-accent ${
+              className={`break-words font-serif font-bold tracking-[-0.015em] text-ink transition-colors [overflow-wrap:anywhere] group-hover:text-accent ${
                 variant === 'lead'
-                  ? 'text-[1.28rem] leading-[1.35]'
-                  : 'text-[1.08rem] leading-[1.4]'
+                  ? 'text-[1.24rem] leading-[1.35] lg:text-[1.45rem]'
+                  : 'text-[1.06rem] leading-[1.4] lg:text-[1.12rem]'
               }`}
             >
               {article.title}
             </h3>
-            <p className="mt-1.5 line-clamp-2 text-[13.5px] leading-[1.6] text-ink-secondary">
+            <p className="mt-1.5 line-clamp-2 break-words text-[13.5px] leading-[1.6] text-ink-secondary [overflow-wrap:anywhere]">
               {article.summary}
             </p>
           </Link>
 
-          <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-[11.5px] text-ink-tertiary">
-            <span className="truncate font-medium text-ink-secondary">{article.source}</span>
+          <div className="mt-2.5 flex min-w-0 flex-wrap items-center gap-1.5 text-[11.5px] text-ink-tertiary">
+            <span className="max-w-full truncate font-medium text-ink-secondary">{article.source}</span>
             {timeLabel && (
               <>
                 <span>·</span>
-                <span className="font-mono tabular-nums">{timeLabel}</span>
+                <span className="shrink-0 font-mono tabular-nums">{timeLabel}</span>
               </>
             )}
             {article.companies?.slice(0, 2).map((company) => (
               <span
                 key={company}
-                className="rounded-sm bg-surface-muted px-1.5 py-0.5 text-[10px] font-medium text-ink-secondary"
+                className="max-w-full truncate rounded-sm bg-surface-muted px-1.5 py-0.5 text-[10px] font-medium text-ink-secondary"
               >
                 {company}
               </span>

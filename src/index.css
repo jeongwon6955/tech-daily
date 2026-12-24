@@ -54,6 +54,8 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   body {
@@ -61,7 +63,8 @@
     min-height: 100dvh;
     background-color: var(--td-paper);
     color: var(--td-ink);
-    overflow-x: hidden;
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   /* Respect user reading font-size preference */
@@ -70,12 +73,35 @@
   }
 }
 
-.safe-top {
-  padding-top: env(safe-area-inset-top, 0px);
-}
+/* iPhone notch / Dynamic Island safe area helpers (placed in utilities layer so responsive Tailwind utilities still work) */
+@layer utilities {
+  .safe-top {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
 
-.safe-bottom {
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  .safe-top-header {
+    padding-top: calc(max(env(safe-area-inset-top, 0px), 14px) + 1rem);
+  }
+
+  .safe-top-sticky {
+    padding-top: calc(max(env(safe-area-inset-top, 0px), 10px) + 0.75rem);
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .safe-bottom-nav {
+    padding-bottom: calc(max(env(safe-area-inset-bottom, 0px), 10px) + 0.35rem);
+  }
+
+  .safe-bottom-page {
+    padding-bottom: calc(max(env(safe-area-inset-bottom, 0px), 16px) + 6.5rem);
+  }
+
+  .safe-bottom-detail {
+    padding-bottom: calc(max(env(safe-area-inset-bottom, 0px), 16px) + 2.5rem);
+  }
 }
 
 .newspaper-double-rule {

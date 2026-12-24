@@ -121,6 +121,22 @@ async function main(): Promise<void> {
   console.log('\n[3/4] Analyzing & summarizing with Gemini API (single batched call)...');
   const analysis = await analyzeWithGemini(candidates, maxArticles, editionDate, techCounts);
 
+  // Align displayed counts with the final selected articles so clicking any tag matches exactly
+  const selectedCompanyCounts: Record<string, number> = {};
+  const selectedTechCounts: Record<string, number> = {};
+  for (const article of analysis.articles) {
+    for (const company of article.companies ?? []) {
+      selectedCompanyCounts[company] = (selectedCompanyCounts[company] ?? 0) + 1;
+    }
+    for (const tech of article.technologies ?? []) {
+      selectedTechCounts[tech] = (selectedTechCounts[tech] ?? 0) + 1;
+    }
+  }
+  const alignedTrendingTechnologies = analysis.trendingTechnologies
+    .map((tech) => ({ ...tech, articleCount: selectedTechCounts[tech.name] ?? 0 }))
+    .filter((tech) => tech.articleCount > 0)
+    .sort((a, b) => b.articleCount - a.articleCount);
+
   const nextUpdateDate = new Date(Date.now() + 24 * 60 * 60 * 1000);
   const nextEditionStr = getKstDateString(nextUpdateDate);
   const nextUpdateAt = `${nextEditionStr}T07:30:00+09:00`;
@@ -134,8 +150,8 @@ async function main(): Promise<void> {
     readingTimeMinutes: estimateReadingTimeMinutes(analysis.articles.length),
     dailyInsight: analysis.dailyInsight,
     articles: analysis.articles,
-    companyCounts,
-    trendingTechnologies: analysis.trendingTechnologies,
+    companyCounts: selectedCompanyCounts,
+    trendingTechnologies: alignedTrendingTechnologies,
     communityPulse: analysis.communityPulse,
     securityWatch: analysis.securityWatch,
     stats: {

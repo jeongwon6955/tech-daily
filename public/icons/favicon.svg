@@ -1,8 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="TECH DAILY">
-  <rect width="128" height="128" rx="26" fill="#141412" />
-  <rect x="14" y="14" width="100" height="100" rx="16" fill="none" stroke="#FAF8F4" stroke-opacity="0.18" stroke-width="2" />
-  <line x1="28" y1="30" x2="100" y2="30" stroke="#FAF8F4" stroke-width="2" />
-  <line x1="28" y1="36" x2="100" y2="36" stroke="#B33A2B" stroke-width="2.5" />
-  <text x="64" y="83" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="48" letter-spacing="-2" fill="#FAF8F4">TD</text>
-  <line x1="28" y1="98" x2="100" y2="98" stroke="#FAF8F4" stroke-opacity="0.35" stroke-width="1.5" />
+  <!-- Editorial ink background -->
+  <rect width="128" height="128" rx="28" fill="#141412" />
+  <rect x="10" y="10" width="108" height="108" rx="20" fill="none" stroke="#FAF8F4" stroke-opacity="0.14" stroke-width="1.5" />
+
+  <!-- Back stacked page (subtle depth) -->
+  <rect x="30" y="28" width="68" height="72" rx="6" fill="#FAF8F4" fill-opacity="0.22" transform="rotate(6 64 64)" />
+
+  <!-- Primary broadsheet newspaper card -->
+  <rect x="26" y="26" width="66" height="76" rx="7" fill="#FAF8F4" />
+
+  <!-- Vermilion editorial headline block -->
+  <rect x="34" y="36" width="50" height="10" rx="2.5" fill="#B33A2B" />
+
+  <!-- Crisp newspaper columns / text rules -->
+  <rect x="34" y="53" width="22" height="22" rx="3" fill="#141412" fill-opacity="0.14" />
+  <rect x="61" y="54" width="23" height="4.5" rx="2" fill="#141412" fill-opacity="0.78" />
+  <rect x="61" y="62.5" width="23" height="4" rx="2" fill="#141412" fill-opacity="0.4" />
+  <rect x="61" y="70.5" width="16" height="4" rx="2" fill="#141412" fill-opacity="0.4" />
+
+  <!-- Lower article lines -->
+  <rect x="34" y="82.5" width="50" height="4" rx="2" fill="#141412" fill-opacity="0.32" />
+  <rect x="34" y="90" width="34" height="4" rx="2" fill="#141412" fill-opacity="0.22" />
+
+  <!-- AI Intelligence spark badge (upper right) -->
+  <circle cx="94" cy="34" r="15" fill="#141412" />
+  <path
+    d="M94 21 C94.6 28.4, 99.6 33.4, 107 34 C99.6 34.6, 94.6 39.6, 94 47 C93.4 39.6, 88.4 34.6, 81 34 C88.4 33.4, 93.4 28.4, 94 21 Z"
+    fill="#DF6655"
+  />
 </svg>

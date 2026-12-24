@@ -2,8 +2,10 @@ name: TECH DAILY Briefing & Deploy
 
 on:
   schedule:
-    # 매일 오전 7시 30분 KST (UTC 22:30)
-    - cron: '30 22 * * *'
+    # 목표: 매일 오전 7시 30분 KST 이전 갱신
+    # GitHub Actions는 정각/30분(:00, :30)에 스케줄이 몰려 수 시간 지연될 수 있어
+    # 비혼잡 시각인 UTC 22:17 (KST 07:17)로 실행합니다.
+    - cron: '17 22 * * *'
   workflow_dispatch:
     inputs:
       skip_generation:

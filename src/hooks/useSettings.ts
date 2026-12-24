@@ -9,6 +9,14 @@ import type {
 import { ALL_CATEGORY_IDS } from '../utils/categories';
 
 const SETTINGS_KEY = 'tech-daily:settings:v1';
+const SAVED_JSON_KEY = 'tech-daily:saved-news-json:v1';
+
+export interface SavedNewsJson {
+  version: 1;
+  updatedAt: string;
+  articleCount: number;
+  articles: AnalyzedArticle[];
+}
 
 const DEFAULT_SETTINGS: UserSettings = {
   interestedCategories: [...ALL_CATEGORY_IDS],
@@ -18,11 +26,51 @@ const DEFAULT_SETTINGS: UserSettings = {
   bookmarkedArticles: [],
 };
 
+function readSavedJsonArticles(): AnalyzedArticle[] | null {
+  try {
+    const raw = localStorage.getItem(SAVED_JSON_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<SavedNewsJson>;
+    if (Array.isArray(parsed.articles)) {
+      return parsed.articles;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function writeSavedJsonSnapshot(articles: AnalyzedArticle[]): SavedNewsJson {
+  const snapshot: SavedNewsJson = {
+    version: 1,
+    updatedAt: new Date().toISOString(),
+    articleCount: articles.length,
+    articles,
+  };
+  try {
+    localStorage.setItem(SAVED_JSON_KEY, JSON.stringify(snapshot));
+  } catch {
+    // Ignore quota errors
+  }
+  return snapshot;
+}
+
 function readSettings(): UserSettings {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);
-    if (!raw) return DEFAULT_SETTINGS;
+    const savedFromJson = readSavedJsonArticles();
+    if (!raw) {
+      return {
+        ...DEFAULT_SETTINGS,
+        bookmarkedArticles: savedFromJson ?? [],
+      };
+    }
     const parsed = JSON.parse(raw) as Partial<UserSettings>;
+    const legacyBookmarks = Array.isArray(parsed.bookmarkedArticles) ? parsed.bookmarkedArticles : [];
+    const resolvedBookmarks = savedFromJson ?? legacyBookmarks;
+    if (!savedFromJson && legacyBookmarks.length > 0) {
+      writeSavedJsonSnapshot(legacyBookmarks);
+    }
     return {
       interestedCategories:
         Array.isArray(parsed.interestedCategories) && parsed.interestedCategories.length > 0
@@ -31,7 +79,7 @@ function readSettings(): UserSettings {
       briefingTime: typeof parsed.briefingTime === 'string' ? parsed.briefingTime : '07:30',
       theme: parsed.theme === 'light' || parsed.theme === 'dark' ? parsed.theme : 'system',
       fontSize: parsed.fontSize === 'large' ? 'large' : 'normal',
-      bookmarkedArticles: Array.isArray(parsed.bookmarkedArticles) ? parsed.bookmarkedArticles : [],
+      bookmarkedArticles: resolvedBookmarks,
     };
   } catch {
     return DEFAULT_SETTINGS;
@@ -102,17 +150,68 @@ export function useSettings() {
   const toggleBookmark = useCallback((article: AnalyzedArticle) => {
     setSettings((prev) => {
       const exists = prev.bookmarkedArticles.some((item) => item.id === article.id);
+      const nextBookmarks = exists
+        ? prev.bookmarkedArticles.filter((item) => item.id !== article.id)
+        : [article, ...prev.bookmarkedArticles];
+      writeSavedJsonSnapshot(nextBookmarks);
       return {
         ...prev,
-        bookmarkedArticles: exists
-          ? prev.bookmarkedArticles.filter((item) => item.id !== article.id)
-          : [article, ...prev.bookmarkedArticles],
+        bookmarkedArticles: nextBookmarks,
       };
     });
   }, []);
 
   const clearBookmarks = useCallback(() => {
+    writeSavedJsonSnapshot([]);
     setSettings((prev) => ({ ...prev, bookmarkedArticles: [] }));
+  }, []);
+
+  const exportSavedJson = useCallback(() => {
+    const snapshot = writeSavedJsonSnapshot(settings.bookmarkedArticles);
+    const blob = new Blob([`${JSON.stringify(snapshot, null, 2)}\n`], {
+      type: 'application/json;charset=utf-8',
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'saved-news.json';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  }, [settings.bookmarkedArticles]);
+
+  const importSavedJson = useCallback(async (file: File): Promise<number> => {
+    const text = await file.text();
+    const parsed = JSON.parse(text) as unknown;
+    const incoming = Array.isArray(parsed)
+      ? parsed
+      : typeof parsed === 'object' && parsed !== null && Array.isArray((parsed as Partial<SavedNewsJson>).articles)
+        ? (parsed as SavedNewsJson).articles
+        : null;
+    if (!incoming) {
+      throw new Error('올바른 saved-news.json 형식이 아닙니다.');
+    }
+    const validIncoming = incoming.filter(
+      (item): item is AnalyzedArticle =>
+        typeof item === 'object' &&
+        item !== null &&
+        typeof (item as AnalyzedArticle).id === 'string' &&
+        typeof (item as AnalyzedArticle).title === 'string',
+    );
+    let addedCount = 0;
+    setSettings((prev) => {
+      const existingIds = new Set(prev.bookmarkedArticles.map((a) => a.id));
+      const newItems = validIncoming.filter((a) => !existingIds.has(a.id));
+      addedCount = newItems.length;
+      const merged = [...newItems, ...prev.bookmarkedArticles];
+      writeSavedJsonSnapshot(merged);
+      return {
+        ...prev,
+        bookmarkedArticles: merged,
+      };
+    });
+    return addedCount;
   }, []);
 
   const isBookmarked = useCallback(
@@ -128,6 +227,8 @@ export function useSettings() {
     setBriefingTime,
     toggleBookmark,
     clearBookmarks,
+    exportSavedJson,
+    importSavedJson,
     isBookmarked,
   };
 }
