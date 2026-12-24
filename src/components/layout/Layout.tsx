@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { BottomNav } from './BottomNav';
+import { BottomNav, DesktopNav } from './BottomNav';
 
 interface LayoutProps {
   children: ReactNode;
@@ -8,8 +8,13 @@ interface LayoutProps {
 
 export function Layout({ children, hideBottomNav = false }: LayoutProps) {
   return (
-    <div className="min-h-dvh bg-paper text-ink">
-      <div className={`mx-auto min-h-dvh max-w-lg ${hideBottomNav ? '' : 'pb-20'}`}>
+    <div className="min-h-dvh w-full overflow-x-clip bg-paper text-ink">
+      {!hideBottomNav && <DesktopNav />}
+      <div
+        className={`mx-auto min-h-dvh w-full min-w-0 max-w-lg lg:max-w-[1560px] ${
+          hideBottomNav ? '' : 'safe-bottom-page lg:pb-14'
+        }`}
+      >
         {children}
       </div>
       {!hideBottomNav && <BottomNav />}

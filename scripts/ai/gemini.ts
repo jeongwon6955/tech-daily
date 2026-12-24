@@ -36,28 +36,28 @@ function getModelCandidates(): string[] {
 
 const geminiOutputSchema = z.object({
   dailyInsight: z.object({
-    headline: z.string().min(5).max(120),
-    summary: z.string().min(20).max(500),
-    themes: z.array(z.string().min(1).max(32)).min(2).max(4),
-    keyTakeaways: z.array(z.string().min(5).max(180)).min(3).max(5),
-    focusForDevelopers: z.string().min(15).max(350),
+    headline: z.string().min(5).max(100),
+    summary: z.string().min(20).max(450),
+    themes: z.array(z.string().min(1).max(28)).min(2).max(4),
+    keyTakeaways: z.array(z.string().min(5).max(160)).min(3).max(5),
+    focusForDevelopers: z.string().min(15).max(320),
   }),
   articles: z
     .array(
       z.object({
         candidateId: z.string().min(2),
-        title: z.string().min(5).max(120),
+        title: z.string().min(5).max(110),
         category: z.enum(VALID_CATEGORIES),
         importance: z.number().int().min(1).max(100),
-        summary: z.string().min(20).max(450),
+        summary: z.string().min(20).max(420),
         keyPoints: z.tuple([
-          z.string().min(5).max(180),
-          z.string().min(5).max(180),
-          z.string().min(5).max(180),
+          z.string().min(5).max(160),
+          z.string().min(5).max(160),
+          z.string().min(5).max(160),
         ]),
-        significance: z.string().min(20).max(450),
-        impact: z.string().min(20).max(450),
-        developerTakeaway: z.string().min(10).max(320),
+        significance: z.string().min(20).max(420),
+        impact: z.string().min(20).max(420),
+        developerTakeaway: z.string().min(10).max(300),
         riskLevel: z.enum(VALID_RISK_LEVELS).optional(),
       }),
     )
@@ -66,9 +66,9 @@ const geminiOutputSchema = z.object({
     .array(
       z.object({
         candidateId: z.string().min(2),
-        title: z.string().min(4).max(120),
-        summary: z.string().min(10).max(260),
-        whyDevelopersCare: z.string().min(10).max(260),
+        title: z.string().min(4).max(110),
+        summary: z.string().min(10).max(240),
+        whyDevelopersCare: z.string().min(10).max(240),
       }),
     )
     .optional(),
@@ -76,8 +76,8 @@ const geminiOutputSchema = z.object({
     .array(
       z.object({
         name: z.string().min(2).max(40),
-        change: z.string().min(5).max(180),
-        whyTrending: z.string().min(10).max(240),
+        change: z.string().min(5).max(160),
+        whyTrending: z.string().min(10).max(220),
       }),
     )
     .optional(),
@@ -85,10 +85,10 @@ const geminiOutputSchema = z.object({
     .array(
       z.object({
         candidateId: z.string().min(2),
-        title: z.string().min(5).max(120),
+        title: z.string().min(5).max(110),
         riskLevel: z.enum(VALID_RISK_LEVELS),
-        affectedScope: z.string().min(2).max(100),
-        summary: z.string().min(12).max(260),
+        affectedScope: z.string().min(2).max(70),
+        summary: z.string().min(12).max(240),
       }),
     )
     .optional(),
@@ -195,6 +195,7 @@ const SYSTEM_INSTRUCTION = `당신은 "TECH DAILY"의 수석 기술 인텔리전
 
 편집 원칙:
 - 모든 제목·요약·분석은 자연스럽고 명료한 한국어로 번역·작성하세요.
+- 모바일 화면 가독성을 위해 제목·요약·태그를 간결하게 작성하세요. 특히 themes는 24자 이내, affectedScope는 40자 이내, headline/title은 가능한 한 55자 이내로 다듬으세요.
 - 원문에서 확인 가능한 사실(keyPoints)과 AI 해석(significance, impact, developerTakeaway)을 명확히 구분해 작성하세요.
 - 원문에 없는 수치·벤치마크·사건을 지어내지 마세요.
 - articles: 오늘 가장 중요한 뉴스(공식 출처·중복 제거 우선). importance는 1~100 정수 내림차순.

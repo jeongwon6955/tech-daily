@@ -44,7 +44,7 @@ export function NewsDetail({
 
   if (!article) {
     return (
-      <div className="safe-top px-5 pt-6">
+      <div className="safe-top-header px-5 lg:px-10 lg:pt-8">
         <button
           type="button"
           onClick={() => navigate(-1)}
@@ -101,23 +101,23 @@ export function NewsDetail({
   };
 
   return (
-    <div className="safe-top safe-bottom min-h-dvh bg-paper pb-10">
+    <div className="safe-bottom-detail min-h-dvh w-full min-w-0 bg-paper">
       {/* Sticky Reading Header */}
-      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-rule bg-paper/95 px-4 py-3 backdrop-blur-md">
+      <header className="safe-top-sticky sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-rule bg-paper/95 px-4 pb-3 backdrop-blur-md lg:px-10 lg:py-4">
         <button
           type="button"
           onClick={() => navigate(-1)}
-          className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-[13px] font-medium text-ink-secondary transition hover:bg-surface-muted hover:text-ink"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2 py-1 text-[13px] font-medium text-ink-secondary transition hover:bg-surface-muted hover:text-ink"
         >
           <ArrowLeft className="h-4 w-4" />
           목록
         </button>
 
-        <span className="font-serif text-[13px] font-bold tracking-[0.06em] text-ink">
+        <span className="truncate font-serif text-[13px] font-bold tracking-[0.06em] text-ink lg:text-[15px]">
           TECH DAILY
         </span>
 
-        <div className="flex items-center gap-1">
+        <div className="flex shrink-0 items-center gap-1">
           <button
             type="button"
             onClick={handleShare}
@@ -140,9 +140,9 @@ export function NewsDetail({
         </div>
       </header>
 
-      <article className="px-5 pt-6">
+      <article className="mx-auto w-full min-w-0 px-5 pt-6 lg:max-w-4xl lg:px-8 lg:pt-10">
         {/* Category & Score */}
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <span className="font-mono text-[11px] font-bold tracking-[0.1em] text-accent uppercase">
             {category.number} · {category.label}
           </span>
@@ -150,12 +150,12 @@ export function NewsDetail({
         </div>
 
         {/* Headline */}
-        <h1 className="mt-3 font-serif text-[1.6rem] font-extrabold leading-[1.35] tracking-[-0.02em] text-ink">
+        <h1 className="mt-3 break-words font-serif text-[1.55rem] font-extrabold leading-[1.35] tracking-[-0.02em] text-ink [overflow-wrap:anywhere] lg:text-[2.15rem]">
           {article.title}
         </h1>
 
         {article.originalTitle && article.originalTitle !== article.title && (
-          <p className="mt-2 text-[12.5px] leading-snug text-ink-tertiary">
+          <p className="mt-2 break-words text-[12.5px] leading-snug text-ink-tertiary [overflow-wrap:anywhere] lg:text-[13.5px]">
             {article.originalTitle}
           </p>
         )}
@@ -175,7 +175,7 @@ export function NewsDetail({
               <Link
                 key={company}
                 to={`/categories?company=${encodeURIComponent(company)}`}
-                className="rounded-sm border border-rule bg-surface px-2 py-0.5 text-[11px] font-medium text-ink"
+                className="max-w-full break-words rounded-sm border border-rule bg-surface px-2 py-0.5 text-[11px] font-medium text-ink"
               >
                 {company}
               </Link>
@@ -184,7 +184,7 @@ export function NewsDetail({
               <Link
                 key={tech}
                 to={`/categories?tech=${encodeURIComponent(tech)}`}
-                className="rounded-sm bg-surface-muted px-2 py-0.5 text-[11px] font-medium text-ink-secondary"
+                className="max-w-full break-words rounded-sm bg-surface-muted px-2 py-0.5 text-[11px] font-medium text-ink-secondary"
               >
                 # {tech}
               </Link>
@@ -197,52 +197,64 @@ export function NewsDetail({
           <h2 className="text-[11px] font-bold tracking-[0.12em] text-ink-tertiary uppercase">
             핵심 요약
           </h2>
-          <p className="mt-2.5 text-[15.5px] leading-[1.78] text-ink">{article.summary}</p>
+          <p className="mt-2.5 break-words text-[15.5px] leading-[1.78] text-ink [overflow-wrap:anywhere] lg:text-[16.5px]">
+            {article.summary}
+          </p>
         </section>
 
         {/* Key Points (Factual from Source) */}
-        <section className="mt-7 border border-rule bg-surface p-4.5">
+        <section className="mt-7 min-w-0 border border-rule bg-surface p-4.5 lg:p-6">
           <h2 className="text-[11px] font-bold tracking-[0.12em] text-ink-tertiary uppercase">
             원문 확인 사실 · 주요 포인트 3가지
           </h2>
           <ul className="mt-3 space-y-3">
             {article.keyPoints.map((point, index) => (
-              <li key={index} className="flex items-start gap-3 text-[14.5px] leading-[1.65] text-ink">
+              <li
+                key={index}
+                className="flex min-w-0 items-start gap-3 text-[14.5px] leading-[1.65] text-ink"
+              >
                 <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-surface-muted font-mono text-[11px] font-bold text-accent">
                   {index + 1}
                 </span>
-                <span>{point}</span>
+                <span className="min-w-0 flex-1 break-words [overflow-wrap:anywhere]">{point}</span>
               </li>
             ))}
           </ul>
         </section>
 
         {/* Significance Callout (AI Interpretation) */}
-        <section className="mt-7 border-l-3 border-accent bg-accent-soft/60 px-4 py-4">
+        <section className="mt-7 min-w-0 border-l-3 border-accent bg-accent-soft/60 px-4 py-4 lg:px-6 lg:py-5">
           <h2 className="inline-flex items-center gap-1.5 text-[12px] font-bold text-accent">
-            <Lightbulb className="h-4 w-4" />
+            <Lightbulb className="h-4 w-4 shrink-0" />
             AI 해석 · 왜 중요한가?
           </h2>
-          <p className="mt-2 text-[14.5px] leading-[1.72] text-ink">{article.significance}</p>
+          <p className="mt-2 break-words text-[14.5px] leading-[1.72] text-ink [overflow-wrap:anywhere]">
+            {article.significance}
+          </p>
         </section>
 
-        {/* Impact */}
-        <section className="mt-6 border border-rule bg-surface p-4.5">
-          <h2 className="text-[11px] font-bold tracking-[0.12em] text-ink-tertiary uppercase">
-            AI 해석 · 개발자 및 산업에 미치는 영향
-          </h2>
-          <p className="mt-2 text-[14.5px] leading-[1.72] text-ink-secondary">{article.impact}</p>
-        </section>
-
-        {/* Developer Takeaway */}
-        {article.developerTakeaway && (
-          <section className="mt-4 border border-rule bg-surface p-4.5">
-            <h2 className="text-[11px] font-bold tracking-[0.12em] text-accent uppercase">
-              개발자 관점 주목 포인트
+        {/* Impact & Developer Takeaway: stacked on mobile, 2-col on desktop */}
+        <div className="mt-6 space-y-4 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
+          <section className="min-w-0 border border-rule bg-surface p-4.5 lg:p-5">
+            <h2 className="text-[11px] font-bold tracking-[0.12em] text-ink-tertiary uppercase">
+              AI 해석 · 개발자 및 산업에 미치는 영향
             </h2>
-            <p className="mt-2 text-[14px] leading-[1.7] text-ink">{article.developerTakeaway}</p>
+            <p className="mt-2 break-words text-[14.5px] leading-[1.72] text-ink-secondary [overflow-wrap:anywhere]">
+              {article.impact}
+            </p>
           </section>
-        )}
+
+          {article.developerTakeaway && (
+            <section className="min-w-0 border border-rule bg-surface p-4.5 lg:p-5">
+              <h2 className="text-[11px] font-bold tracking-[0.12em] text-accent uppercase">
+                개발자 관점 주목 포인트
+              </h2>
+              <p className="mt-2 break-words text-[14px] leading-[1.7] text-ink [overflow-wrap:anywhere]">
+                {article.developerTakeaway}
+              </p>
+            </section>
+          )}
+        </div>
 
         {/* Original Article Link */}
         {safeUrl && (
@@ -254,9 +266,9 @@ export function NewsDetail({
               className="flex w-full items-center justify-center gap-2 bg-ink px-5 py-3.5 text-[14.5px] font-semibold text-paper transition hover:opacity-90"
             >
               <span>원문 기사 보기</span>
-              <ArrowUpRight className="h-4 w-4" />
+              <ArrowUpRight className="h-4 w-4 shrink-0" />
             </a>
-            <p className="mt-2 text-center font-mono text-[11px] text-ink-tertiary">
+            <p className="mt-2 break-all text-center font-mono text-[11px] text-ink-tertiary">
               {new URL(safeUrl).hostname.replace(/^www\./, '')}
             </p>
           </div>
@@ -268,33 +280,33 @@ export function NewsDetail({
             className="mt-8 grid grid-cols-2 gap-3 border-t border-rule pt-5"
             aria-label="이전 및 다음 기사"
           >
-            <div>
+            <div className="min-w-0">
               {prevArticle && (
                 <Link
                   to={`/news/${encodeURIComponent(prevArticle.id)}`}
-                  className="block rounded-sm border border-rule bg-surface p-3 transition hover:border-rule-strong"
+                  className="block min-w-0 rounded-sm border border-rule bg-surface p-3 transition hover:border-rule-strong"
                 >
                   <span className="inline-flex items-center gap-0.5 text-[11px] text-ink-tertiary">
-                    <ChevronLeft className="h-3.5 w-3.5" />
+                    <ChevronLeft className="h-3.5 w-3.5 shrink-0" />
                     이전 기사
                   </span>
-                  <p className="mt-1 line-clamp-2 font-serif text-[12.5px] font-bold leading-snug text-ink">
+                  <p className="mt-1 line-clamp-2 break-words font-serif text-[12.5px] font-bold leading-snug text-ink [overflow-wrap:anywhere]">
                     {prevArticle.title}
                   </p>
                 </Link>
               )}
             </div>
-            <div>
+            <div className="min-w-0">
               {nextArticle && (
                 <Link
                   to={`/news/${encodeURIComponent(nextArticle.id)}`}
-                  className="block rounded-sm border border-rule bg-surface p-3 text-right transition hover:border-rule-strong"
+                  className="block min-w-0 rounded-sm border border-rule bg-surface p-3 text-right transition hover:border-rule-strong"
                 >
                   <span className="inline-flex items-center gap-0.5 text-[11px] text-ink-tertiary">
                     다음 기사
-                    <ChevronRight className="h-3.5 w-3.5" />
+                    <ChevronRight className="h-3.5 w-3.5 shrink-0" />
                   </span>
-                  <p className="mt-1 line-clamp-2 font-serif text-[12.5px] font-bold leading-snug text-ink">
+                  <p className="mt-1 line-clamp-2 break-words font-serif text-[12.5px] font-bold leading-snug text-ink [overflow-wrap:anywhere]">
                     {nextArticle.title}
                   </p>
                 </Link>

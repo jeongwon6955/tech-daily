@@ -1,5 +1,6 @@
 import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { ConfirmDeleteModal } from './components/common/ConfirmDeleteModal';
 import { Layout } from './components/layout/Layout';
 import { useDailyNews } from './hooks/useDailyNews';
 import { useSettings } from './hooks/useSettings';
@@ -7,6 +8,7 @@ import { Category } from './pages/Category';
 import { Home } from './pages/Home';
 import { NewsDetail } from './pages/NewsDetail';
 import { Settings } from './pages/Settings';
+import type { AnalyzedArticle } from './types/news';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -26,11 +28,33 @@ function AppRoutes() {
     setBriefingTime,
     toggleBookmark,
     clearBookmarks,
+    exportSavedJson,
+    importSavedJson,
     isBookmarked,
   } = useSettings();
 
   const { pathname } = useLocation();
   const isDetailRoute = pathname.startsWith('/news/');
+  const [pendingDeleteArticle, setPendingDeleteArticle] = useState<AnalyzedArticle | null>(null);
+
+  // Confirm before removing an already-saved article (past editions cannot be re-saved once removed)
+  const handleToggleBookmark = useCallback(
+    (article: AnalyzedArticle) => {
+      if (isBookmarked(article.id)) {
+        setPendingDeleteArticle(article);
+        return;
+      }
+      toggleBookmark(article);
+    },
+    [isBookmarked, toggleBookmark],
+  );
+
+  const handleConfirmDelete = useCallback(() => {
+    if (pendingDeleteArticle) {
+      toggleBookmark(pendingDeleteArticle);
+    }
+    setPendingDeleteArticle(null);
+  }, [pendingDeleteArticle, toggleBookmark]);
 
   return (
     <Layout hideBottomNav={isDetailRoute}>
@@ -47,7 +71,7 @@ function AppRoutes() {
               onRefresh={refresh}
               interestedCategories={settings.interestedCategories}
               isBookmarked={isBookmarked}
-              onToggleBookmark={toggleBookmark}
+              onToggleBookmark={handleToggleBookmark}
             />
           }
         />
@@ -59,7 +83,7 @@ function AppRoutes() {
               data={data}
               bookmarkedArticles={settings.bookmarkedArticles}
               isBookmarked={isBookmarked}
-              onToggleBookmark={toggleBookmark}
+              onToggleBookmark={handleToggleBookmark}
             />
           }
         />
@@ -71,7 +95,9 @@ function AppRoutes() {
               data={data}
               bookmarkedArticles={settings.bookmarkedArticles}
               isBookmarked={isBookmarked}
-              onToggleBookmark={toggleBookmark}
+              onToggleBookmark={handleToggleBookmark}
+              onExportSavedJson={exportSavedJson}
+              onImportSavedJson={importSavedJson}
             />
           }
         />
@@ -82,7 +108,7 @@ function AppRoutes() {
               data={data}
               bookmarkedArticles={settings.bookmarkedArticles}
               isBookmarked={isBookmarked}
-              onToggleBookmark={toggleBookmark}
+              onToggleBookmark={handleToggleBookmark}
             />
           }
         />
@@ -99,10 +125,22 @@ function AppRoutes() {
               onSetFontSize={setFontSize}
               onSetBriefingTime={setBriefingTime}
               onClearBookmarks={clearBookmarks}
+              onExportSavedJson={exportSavedJson}
+              onImportSavedJson={importSavedJson}
             />
           }
         />
       </Routes>
+      <ConfirmDeleteModal
+        open={pendingDeleteArticle !== null}
+        title="저장한 기사를 삭제하시겠습니까?"
+        articleTitle={pendingDeleteArticle?.title}
+        description="한 번 삭제하면 되돌릴 수 없습니다. 특히 이전 날짜의 브리핑 기사는 다시 저장할 수 없으니 신중히 삭제해 주세요."
+        confirmLabel="삭제하기"
+        cancelLabel="취소"
+        onConfirm={handleConfirmDelete}
+        onCancel={() => setPendingDeleteArticle(null)}
+      />
     </Layout>
   );
 }
