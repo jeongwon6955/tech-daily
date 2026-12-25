@@ -52,3 +52,25 @@ export function formatGeneratedAtKst(isoString: string): string {
     hour12: false,
   }).format(date);
 }
+
+export function getTodayKstDateString(now = new Date()): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Seoul',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(now);
+}
+
+export function isBriefingOverdue(
+  editionDate: string,
+  nextUpdateAt: string | undefined,
+  now = new Date(),
+): boolean {
+  const todayKst = getTodayKstDateString(now);
+  if (editionDate >= todayKst) return false;
+  if (!nextUpdateAt) return true;
+  const nextUpdateMs = Date.parse(nextUpdateAt);
+  if (Number.isNaN(nextUpdateMs)) return true;
+  return now.getTime() > nextUpdateMs;
+}

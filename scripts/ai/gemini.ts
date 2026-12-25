@@ -34,64 +34,67 @@ function getModelCandidates(): string[] {
   return preferred ? [preferred, ...defaults.filter((m) => m !== preferred)] : defaults;
 }
 
+function clampText(value: string, maxLength: number): string {
+  const trimmed = value.trim();
+  if (trimmed.length <= maxLength) return trimmed;
+  return `${trimmed.slice(0, maxLength - 1).trimEnd()}…`;
+}
+
+function normalizeText(value: unknown, fallback = '', maxLength?: number): string {
+  const raw = typeof value === 'string' ? value.trim() : '';
+  const resolved = raw.length > 0 ? raw : fallback;
+  return maxLength ? clampText(resolved, maxLength) : resolved;
+}
+
 const geminiOutputSchema = z.object({
   dailyInsight: z.object({
-    headline: z.string().min(5).max(100),
-    summary: z.string().min(20).max(450),
-    themes: z.array(z.string().min(1).max(28)).min(2).max(4),
-    keyTakeaways: z.array(z.string().min(5).max(160)).min(3).max(5),
-    focusForDevelopers: z.string().min(15).max(320),
+    headline: z.string().trim().min(1),
+    summary: z.string().trim().min(1),
+    themes: z.array(z.string().trim().min(1)).min(1),
+    keyTakeaways: z.array(z.string().trim().min(1)).min(1),
+    focusForDevelopers: z.string().trim().min(1),
   }),
   articles: z
     .array(
       z.object({
-        candidateId: z.string().min(2),
-        title: z.string().min(5).max(110),
+        candidateId: z.string().trim().min(1),
+        title: z.string().trim().min(1),
         category: z.enum(VALID_CATEGORIES),
-        importance: z.number().int().min(1).max(100),
-        summary: z.string().min(20).max(420),
-        keyPoints: z.tuple([
-          z.string().min(5).max(160),
-          z.string().min(5).max(160),
-          z.string().min(5).max(160),
-        ]),
-        significance: z.string().min(20).max(420),
-        impact: z.string().min(20).max(420),
-        developerTakeaway: z.string().min(10).max(300),
+        importance: z.number().min(1).max(100),
+        summary: z.string().trim().min(1),
+        keyPoints: z.array(z.string().trim().min(1)).min(1),
+        significance: z.string().trim().min(1),
+        impact: z.string().trim().min(1),
+        developerTakeaway: z.string().trim().min(1),
         riskLevel: z.enum(VALID_RISK_LEVELS).optional(),
       }),
     )
     .min(1),
-  communityPulse: z
-    .array(
-      z.object({
-        candidateId: z.string().min(2),
-        title: z.string().min(4).max(110),
-        summary: z.string().min(10).max(240),
-        whyDevelopersCare: z.string().min(10).max(240),
-      }),
-    )
-    .optional(),
-  trendingTechnologies: z
-    .array(
-      z.object({
-        name: z.string().min(2).max(40),
-        change: z.string().min(5).max(160),
-        whyTrending: z.string().min(10).max(220),
-      }),
-    )
-    .optional(),
-  securityWatch: z
-    .array(
-      z.object({
-        candidateId: z.string().min(2),
-        title: z.string().min(5).max(110),
-        riskLevel: z.enum(VALID_RISK_LEVELS),
-        affectedScope: z.string().min(2).max(70),
-        summary: z.string().min(12).max(240),
-      }),
-    )
-    .optional(),
+  // Parse optional sections leniently per-item so one minor field mismatch never fails the whole briefing
+  communityPulse: z.array(z.unknown()).optional(),
+  trendingTechnologies: z.array(z.unknown()).optional(),
+  securityWatch: z.array(z.unknown()).optional(),
+});
+
+const communityPulseItemSchema = z.object({
+  candidateId: z.string().trim().min(1),
+  title: z.string().trim().min(1),
+  summary: z.string().trim().min(1),
+  whyDevelopersCare: z.string().trim().optional(),
+});
+
+const trendingTechItemSchema = z.object({
+  name: z.string().trim().min(1),
+  change: z.string().trim().optional(),
+  whyTrending: z.string().trim().optional(),
+});
+
+const securityWatchItemSchema = z.object({
+  candidateId: z.string().trim().min(1),
+  title: z.string().trim().min(1),
+  riskLevel: z.enum(VALID_RISK_LEVELS).optional(),
+  affectedScope: z.string().trim().optional(),
+  summary: z.string().trim().min(1),
 });
 
 const RESPONSE_JSON_SCHEMA = {
@@ -161,8 +164,14 @@ const RESPONSE_JSON_SCHEMA = {
         type: 'object',
         properties: {
           name: { type: 'string' },
-          change: { type: 'string' },
-          whyTrending: { type: 'string' },
+          change: {
+            type: 'string',
+            description: '최근 변화 요약 (한국어 10~40자 권장, 최소 5자 이상. 예: "보안 대응 수요 급증")',
+          },
+          whyTrending: {
+            type: 'string',
+            description: '개발자들이 주목하는 이유 (한국어 한 문장)',
+          },
         },
         required: ['name', 'change', 'whyTrending'],
       },
@@ -201,7 +210,7 @@ const SYSTEM_INSTRUCTION = `당신은 "TECH DAILY"의 수석 기술 인텔리전
 - articles: 오늘 가장 중요한 뉴스(공식 출처·중복 제거 우선). importance는 1~100 정수 내림차순.
 - communityPulse: isCommunity=true인 미국 개발자 커뮤니티(Hacker News, Reddit, Lobste.rs, DEV.to, GitHub Trending) 후보 중 실무적 가치가 높은 최대 5건을 한국어로 번역하고, 개발자들이 왜 주목하는지 설명하세요.
 - securityWatch: 보안·취약점·CVE·AI 보안 관련 후보 중 개발자가 알아야 할 최대 4건을 선별하고 위험도(critical/high/medium/low)와 영향 범위를 간결히 적으세요.
-- trendingTechnologies: 함께 전달된 techCounts(실제 수집 기사 수)에 실제로 등장한 기술 이름 중에서 상위 최대 5개를 골라 최근 변화(change)와 주목 이유(whyTrending)를 작성하세요.`;
+- trendingTechnologies: 함께 전달된 techCounts(실제 수집 기사 수)에 실제로 등장한 기술 이름 중에서 상위 최대 5개를 골라 최근 변화(change)와 주목 이유(whyTrending)를 작성하세요. change는 "상승" 같은 단답 대신 최소 5자 이상의 구체적인 문구(예: "AI 에이전트 도입 확대", "보안 대응 수요 급증")로 적으세요.`;
 
 export interface BriefingAnalysisResult {
   model: string;
@@ -300,24 +309,25 @@ export async function analyzeWithGemini(
         if (!original || usedIds.has(item.candidateId)) continue;
         usedIds.add(item.candidateId);
 
+        const summaryText = normalizeText(item.summary, original.snippet, 420);
+        const kp0 = normalizeText(item.keyPoints[0], summaryText, 160);
+        const kp1 = normalizeText(item.keyPoints[1], normalizeText(item.significance, summaryText), 160);
+        const kp2 = normalizeText(item.keyPoints[2], normalizeText(item.developerTakeaway, kp0), 160);
+
         analyzed.push({
           id: `${editionDate}-${item.candidateId}`,
-          title: item.title.trim(),
+          title: clampText(item.title, 110),
           originalTitle: original.title,
           source: original.source,
           url: original.url,
           publishedAt: original.publishedAt,
           category: item.category,
-          importance: item.importance,
-          summary: item.summary.trim(),
-          keyPoints: [
-            item.keyPoints[0].trim(),
-            item.keyPoints[1].trim(),
-            item.keyPoints[2].trim(),
-          ],
-          significance: item.significance.trim(),
-          impact: item.impact.trim(),
-          developerTakeaway: item.developerTakeaway.trim(),
+          importance: Math.round(item.importance),
+          summary: summaryText,
+          keyPoints: [kp0, kp1, kp2],
+          significance: clampText(item.significance, 420),
+          impact: clampText(item.impact, 420),
+          developerTakeaway: clampText(item.developerTakeaway, 300),
           companies: original.detectedCompanies,
           technologies: original.detectedTechnologies,
           riskLevel:
@@ -333,34 +343,49 @@ export async function analyzeWithGemini(
       // Strictly attach verified URLs & community labels for Community Pulse
       const usedPulseIds = new Set<string>();
       const communityPulse: CommunityPulseItem[] = [];
-      for (const item of validated.communityPulse ?? []) {
+      for (const rawItem of validated.communityPulse ?? []) {
+        const parsedPulse = communityPulseItemSchema.safeParse(rawItem);
+        if (!parsedPulse.success) continue;
+        const item = parsedPulse.data;
         const original = candidateMap.get(item.candidateId);
         if (!original || usedPulseIds.has(item.candidateId)) continue;
         usedPulseIds.add(item.candidateId);
+        const summary = clampText(item.summary, 240);
         communityPulse.push({
           id: `pulse-${editionDate}-${item.candidateId}`,
-          title: item.title.trim(),
+          title: clampText(item.title, 110),
           originalTitle: original.title,
           community: original.communityLabel ?? original.source,
           url: original.url,
           publishedAt: original.publishedAt,
-          summary: item.summary.trim(),
-          whyDevelopersCare: item.whyDevelopersCare.trim(),
+          summary,
+          whyDevelopersCare: normalizeText(item.whyDevelopersCare, summary, 240),
         });
       }
 
       // Strictly ground trending technology counts in real collected counts
       const trendingTechnologies: TrendingTechItem[] = [];
       const seenTech = new Set<string>();
-      for (const item of validated.trendingTechnologies ?? []) {
+      for (const rawItem of validated.trendingTechnologies ?? []) {
+        const parsedTech = trendingTechItemSchema.safeParse(rawItem);
+        if (!parsedTech.success) continue;
+        const item = parsedTech.data;
         const realCount = techCounts[item.name];
         if (!realCount || seenTech.has(item.name)) continue;
         seenTech.add(item.name);
+        const rawWhy = normalizeText(item.whyTrending, `오늘 수집 기사 ${realCount}건에서 언급되었습니다.`, 220);
+        const rawChange = (item.change ?? '').trim();
+        const safeChange =
+          rawChange.length >= 5
+            ? clampText(rawChange, 160)
+            : rawChange.length > 0
+              ? clampText(`${rawChange} (${realCount}건 언급)`, 160)
+              : clampText(`최근 기사 ${realCount}건에서 언급`, 160);
         trendingTechnologies.push({
-          name: item.name,
+          name: clampText(item.name, 40),
           articleCount: realCount,
-          change: item.change.trim(),
-          whyTrending: item.whyTrending.trim(),
+          change: safeChange,
+          whyTrending: rawWhy,
         });
       }
       trendingTechnologies.sort((a, b) => b.articleCount - a.articleCount);
@@ -368,30 +393,33 @@ export async function analyzeWithGemini(
       // Strictly attach verified URLs for Security Watch
       const usedSecIds = new Set<string>();
       const securityWatch: SecurityWatchItem[] = [];
-      for (const item of validated.securityWatch ?? []) {
+      for (const rawItem of validated.securityWatch ?? []) {
+        const parsedSec = securityWatchItemSchema.safeParse(rawItem);
+        if (!parsedSec.success) continue;
+        const item = parsedSec.data;
         const original = candidateMap.get(item.candidateId);
         if (!original || usedSecIds.has(item.candidateId)) continue;
         usedSecIds.add(item.candidateId);
         securityWatch.push({
           id: `sec-${editionDate}-${item.candidateId}`,
-          title: item.title.trim(),
+          title: clampText(item.title, 110),
           source: original.source,
           url: original.url,
           publishedAt: original.publishedAt,
-          riskLevel: item.riskLevel,
-          affectedScope: item.affectedScope.trim(),
-          summary: item.summary.trim(),
+          riskLevel: item.riskLevel ?? 'medium',
+          affectedScope: normalizeText(item.affectedScope, '관련 서비스 및 라이브러리', 70),
+          summary: clampText(item.summary, 240),
         });
       }
 
       return {
         model,
         dailyInsight: {
-          headline: validated.dailyInsight.headline.trim(),
-          summary: validated.dailyInsight.summary.trim(),
-          themes: validated.dailyInsight.themes.map((t) => t.trim()).slice(0, 4),
-          keyTakeaways: validated.dailyInsight.keyTakeaways.map((t) => t.trim()).slice(0, 5),
-          focusForDevelopers: validated.dailyInsight.focusForDevelopers.trim(),
+          headline: clampText(validated.dailyInsight.headline, 100),
+          summary: clampText(validated.dailyInsight.summary, 450),
+          themes: validated.dailyInsight.themes.map((t) => clampText(t, 28)).slice(0, 4),
+          keyTakeaways: validated.dailyInsight.keyTakeaways.map((t) => clampText(t, 160)).slice(0, 5),
+          focusForDevelopers: clampText(validated.dailyInsight.focusForDevelopers, 320),
         },
         articles: analyzed.slice(0, maxArticles),
         communityPulse: communityPulse.slice(0, 5),

@@ -30,7 +30,6 @@ interface SettingsProps {
   onToggleCategory: (id: CategoryId) => void;
   onSetTheme: (theme: ThemePreference) => void;
   onSetFontSize: (size: FontSizePreference) => void;
-  onSetBriefingTime: (time: string) => void;
   onClearBookmarks: () => void;
   onExportSavedJson: () => void;
   onImportSavedJson: (file: File) => Promise<number>;
@@ -55,7 +54,6 @@ export function Settings({
   onToggleCategory,
   onSetTheme,
   onSetFontSize,
-  onSetBriefingTime,
   onClearBookmarks,
   onExportSavedJson,
   onImportSavedJson,
@@ -146,20 +144,11 @@ export function Settings({
             브리핑 일정 및 데이터
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-3">
-            <div className="min-w-0">
-              <p className="text-[13.5px] text-ink-secondary">목표 확인 시간 (KST)</p>
-              <p className="break-words text-[11px] text-ink-tertiary">
-                GitHub Actions 서버 혼잡 시 예정보다 지연 실행될 수 있습니다.
-              </p>
-            </div>
-            <input
-              type="time"
-              value={settings.briefingTime}
-              onChange={(e) => onSetBriefingTime(e.target.value)}
-              className="shrink-0 rounded-sm border border-rule bg-paper px-2.5 py-1 font-mono text-[13px] text-ink"
-              aria-label="목표 브리핑 시간"
-            />
+          <div className="border-t border-rule pt-3">
+            <p className="text-[12.5px] leading-relaxed text-ink-secondary">
+              매일 자정(KST 00:00)부터 자동 갱신이 시작됩니다. GitHub Actions 서버 혼잡 시 실행이
+              지연될 수 있으며, 오전 7시 30분(KST)까지 미갱신 시 홈 화면에 안내 배너가 표시됩니다.
+            </p>
           </div>
 
           {data && (
