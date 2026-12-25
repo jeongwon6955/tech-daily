@@ -25,7 +25,6 @@ function AppRoutes() {
     toggleCategory,
     setTheme,
     setFontSize,
-    setBriefingTime,
     toggleBookmark,
     clearBookmarks,
     exportSavedJson,
@@ -123,7 +122,6 @@ function AppRoutes() {
               onToggleCategory={toggleCategory}
               onSetTheme={setTheme}
               onSetFontSize={setFontSize}
-              onSetBriefingTime={setBriefingTime}
               onClearBookmarks={clearBookmarks}
               onExportSavedJson={exportSavedJson}
               onImportSavedJson={importSavedJson}

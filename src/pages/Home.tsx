@@ -9,6 +9,12 @@ import { DailyInsightCard } from '../components/news/DailyInsightCard';
 import { NewsCard } from '../components/news/NewsCard';
 import type { AnalyzedArticle, CategoryId, DailyNewsPayload, RiskLevel } from '../types/news';
 import { CATEGORIES, getCategoryMeta } from '../utils/categories';
+import {
+  formatEditionDate,
+  formatGeneratedAtKst,
+  getTodayKstDateString,
+  isBriefingOverdue,
+} from '../utils/date';
 import { getSafeExternalUrl } from '../utils/url';
 
 const WATCHED_COMPANIES = [
@@ -53,6 +59,9 @@ export function Home({
   onToggleBookmark,
 }: HomeProps) {
   const isSample = data?.model === 'sample-seed';
+  const isOverdue = data ? isBriefingOverdue(data.editionDate, data.nextUpdateAt) && !isSample : false;
+  const todayDotted = formatEditionDate(getTodayKstDateString()).dotted;
+  const editionDotted = data ? formatEditionDate(data.editionDate).dotted : '';
 
   const filteredArticles = (data?.articles ?? []).filter((article) =>
     interestedCategories.includes(article.category),
@@ -134,6 +143,30 @@ export function Home({
               <span className="min-w-0 break-words">최신 데이터 확인 실패: 이전 브리핑을 표시 중입니다.</span>
               <button type="button" onClick={onRefresh} className="shrink-0 font-semibold underline">
                 재시도
+              </button>
+            </div>
+          )}
+
+          {!error && isOverdue && (
+            <div
+              role="status"
+              className="flex flex-wrap items-start justify-between gap-3 border border-accent/30 bg-accent-soft px-3.5 py-2.5 text-xs leading-relaxed text-accent"
+            >
+              <div className="flex min-w-0 items-start gap-2">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                <span className="min-w-0 break-words">
+                  오늘({todayDotted}) 브리핑이 아직 갱신되지 않았습니다. GitHub Actions 실행 지연 또는
+                  워크플로우 오류로 이전 호({editionDotted}, 생성: {formatGeneratedAtKst(data.generatedAt)})를
+                  표시 중입니다.
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={onRefresh}
+                disabled={refreshing}
+                className="shrink-0 font-semibold underline disabled:opacity-50"
+              >
+                {refreshing ? '확인 중…' : '새로고침'}
               </button>
             </div>
           )}
