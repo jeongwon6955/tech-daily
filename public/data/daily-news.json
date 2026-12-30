@@ -1,279 +1,386 @@
 {
-  "editionDate": "2026-12-30",
-  "generatedAt": "2026-12-29T21:42:43.623Z",
-  "nextUpdateAt": "2026-12-31T07:30:00+09:00",
-  "model": "gemini-3.1-flash-lite",
+  "editionDate": "2026-12-31",
+  "generatedAt": "2026-12-30T23:43:27.513Z",
+  "nextUpdateAt": "2027-01-01T07:30:00+09:00",
+  "model": "gemini-3.6-flash",
   "lookbackHours": 24,
-  "readingTimeMinutes": 4,
+  "readingTimeMinutes": 7,
   "dailyInsight": {
-    "headline": "연말 보안 경고: AI 모델 코드 유출 및 제로데이 취약점 급증",
-    "summary": "연말연시를 틈타 구글 Gemini 4 모델 코드 유출 및 ByteDance AI 에이전트 취약점 공격 등 대형 보안 사고가 잇따르고 있습니다. AI 인프라 보안과 에이전트 기반 시스템의 취약점 관리가 내년 개발자들의 최우선 과제로 부상했습니다.",
+    "headline": "AI 모델 유출 파문과 양자 내성 암호 전환, AI 시대의 새로운 보안 과제",
+    "summary": "구글 Gemini AI 코드 유출 파문과 NSA의 양자 내성 암호화(PQC) 전환 권고 등 AI 및 보안 인프라 전반에서 거대한 변혁과 보안 이슈가 동시에 떠오르고 있습니다.",
     "themes": [
       "AI 보안 및 코드 유출",
-      "제로데이 취약점 대응",
-      "에이전트 기반 시스템 보안",
-      "소프트웨어 공급망 안전"
+      "양자 내성 암호 전환",
+      "클라우드 마이그레이션",
+      "에이전트 보안 과제"
     ],
     "keyTakeaways": [
-      "구글 Gemini 4 모델 코드 유출로 AI 지식재산권 보호 중요성 대두",
-      "ByteDance UI-TARS 등 오픈소스 AI 에이전트 대상 RCE 공격 주의",
-      "PaperCut 등 기업용 소프트웨어의 제로데이 취약점 패치 시급",
-      "AI 에이전트 도입 시 인증 및 권한 관리 체계 재점검 필요"
+      "구글 Gemini AI 모델 코드 유출 사건으로 FBI 수사가 착수되며 AI 자산 보안 비상",
+      "NSA, 기존 ECC·DSA 암호 알고리즘 약점 경고 및 양자 내성 암호(PQC) 전환 촉구",
+      "Uber, 750PB 규모 대용량 데이터 레이크를 무중단으로 구글 클라우드로 이전 완료",
+      "AI 코딩 에이전트 자격 증명 및 세션을 노리는 신종 macOS 악성코드 위협 증가"
     ],
-    "focusForDevelopers": "AI 에이전트와 모델을 다루는 개발자는 인증되지 않은 명령어 실행을 방지하기 위한 샌드박스 환경과 엄격한 권한 제어 로직을 최우선으로 구현해야 합니다."
+    "focusForDevelopers": "개발자는 사용 중인 암호화 알고리즘의 PQC 전환 계획을 검토하고, Claude Code 등 AI 개발 도구의 API 키 및 세션 자격 증명 보안 관리에 각별히 주의해야 합니다."
   },
   "articles": [
     {
-      "id": "2026-12-30-c03",
-      "title": "구글, 크리스마스 기간 Gemini 4 모델 코드 유출 확인",
-      "originalTitle": "Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
-      "publishedAt": "2026-12-29T16:11:48.000Z",
+      "id": "2026-12-31-c05",
+      "title": "FBI, 구글 Gemini AI 모델 코드 유출 사건 수사 착수",
+      "originalTitle": "Google’s Gemini AI code breach is being investigated by the FBI",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+      "publishedAt": "2026-12-30T14:28:47.000Z",
       "category": "security-infrastructure",
-      "importance": 98,
-      "summary": "구글이 직원 자격 증명을 탈취한 공격자에 의해 Gemini 4 Hydrogen 및 Carbon 모델 코드가 유출되었음을 공식 확인했습니다.",
+      "importance": 95,
+      "summary": "구글이 최신 Gemini AI 모델의 코드를 해킹당해 탈취당한 사건에 대해 FBI가 수사에 나섰습니다.",
       "keyPoints": [
-        "공격자가 직원 자격 증명을 이용해 테스트 환경 침투",
-        "Gemini 4 모델 코드 및 관련 데이터 유출 발생",
-        "12월 24~25일 사이 클라우드 테스트 환경에서 발생"
+        "구글 Gemini 4 Hydrogen 및 Carbon 모델 관련 코드가 해킹으로 탈취됨",
+        "유출 범위에 모델 가중치(Weights) 포함 여부는 아직 공식 확인되지 않음",
+        "FBI와 구글이 협력하여 사건의 전말과 유출 피해 규모를 조사 중"
       ],
-      "significance": "빅테크 기업의 핵심 AI 자산이 보안 사고로 유출된 중대한 사례입니다.",
-      "impact": "AI 모델의 지식재산권 보호와 클라우드 테스트 환경 보안에 대한 경각심 고취.",
-      "developerTakeaway": "AI 모델 개발 및 테스트 환경에서도 다중 인증(MFA)과 최소 권한 원칙을 철저히 적용해야 합니다.",
+      "significance": "선도적 AI 기업의 첨단 LLM 코드 유출 사례로, AI 기술 자산 보호가 핵심 안보 및 보안 과제로 부상했음을 보여줍니다.",
+      "impact": "AI 모델 테스트 환경 및 내부 개발 파이프라인 전반의 보안 규제와 자격 증명 관리가 한층 강화될 전망입니다.",
+      "developerTakeaway": "AI 모델 관련 내부 리포지토리 및 개발용 인프라의 접근 제어를 강화하고, 테스트 환경의 보안 격리를 재점검해야 합니다.",
       "companies": [
         "Google"
       ],
-      "technologies": [
-        "CVE & Zero-day"
-      ],
-      "riskLevel": "medium"
+      "technologies": [],
+      "riskLevel": "critical"
     },
     {
-      "id": "2026-12-30-c02",
-      "title": "ByteDance AI 에이전트 UI-TARS, RCE 취약점 공격 노출",
-      "originalTitle": "Hackers exploit critical RCE flaw in ByteDance AI agent",
+      "id": "2026-12-31-c01",
+      "title": "NSA, 기존 ECC·DSA 암호화 약점 경고 및 PQC 전환 권고",
+      "originalTitle": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
       "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
-      "publishedAt": "2026-12-29T19:17:32.000Z",
+      "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
+      "publishedAt": "2026-12-30T22:47:28.000Z",
       "category": "security-infrastructure",
-      "importance": 95,
-      "summary": "ByteDance의 오픈소스 AI 에이전트 프로젝트인 UI-TARS에서 인증 없이 명령을 실행할 수 있는 치명적인 RCE 취약점이 발견되었습니다.",
+      "importance": 92,
+      "summary": "미국 NSA가 웹 트래픽과 암호화에 쓰이는 ECC 및 DSA 알고리즘의 약점을 확인하고 PQC 전환을 촉구했습니다.",
       "keyPoints": [
-        "CVE-2026-81735 취약점 악용 사례 확인",
-        "인증 없이 원격 코드 실행 가능",
-        "오픈소스 AI 에이전트 프로젝트의 보안성 문제 제기"
+        "ECC P-256, Ed25519, DSA, 디피-헬만 등 기존 암호화 알고리즘의 약점 공식 확인",
+        "AI 연구소의 수학적 발견으로 인해 기존 공개키 암호화 방식의 안전성 위협",
+        "양자 내성 암호(PQC) 및 P-384/P-521급 고성능 암호 체계로의 조속한 마이그레이션 권고"
       ],
-      "significance": "AI 에이전트가 자동화된 공격의 주요 타겟이 되고 있음을 시사합니다.",
-      "impact": "해당 프로젝트를 사용하는 기업 및 개발자의 즉각적인 패치 및 보안 점검 필요.",
-      "developerTakeaway": "오픈소스 AI 에이전트를 도입할 때는 입력값 검증과 실행 권한 분리를 반드시 검토하세요.",
-      "companies": [],
-      "technologies": [
-        "AI Agent",
-        "CVE & Zero-day",
-        "Open Source AI"
-      ],
-      "riskLevel": "medium"
-    },
-    {
-      "id": "2026-12-30-c01",
-      "title": "PaperCut, 제로데이 공격에 악용된 7개 취약점 패치",
-      "originalTitle": "PaperCut patches seven flaws exploited in zero-day attacks",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
-      "publishedAt": "2026-12-29T20:36:45.000Z",
-      "category": "security-infrastructure",
-      "importance": 90,
-      "summary": "PaperCut이 NG 및 MF 인쇄 관리 소프트웨어에서 발견된 7개의 취약점에 대해 긴급 보안 업데이트를 발표했습니다.",
-      "keyPoints": [
-        "인터넷 노출 서버를 대상으로 한 제로데이 공격 확인",
-        "총 7개의 취약점 해결을 위한 긴급 패치 배포",
-        "인쇄 관리 소프트웨어의 보안 취약성 노출"
-      ],
-      "significance": "기업용 소프트웨어의 취약점이 실제 공격으로 이어지는 전형적인 사례입니다.",
-      "impact": "해당 소프트웨어 사용 기업의 즉각적인 시스템 업데이트 필수.",
-      "developerTakeaway": "외부 노출된 서버에서 실행되는 소프트웨어는 정기적인 패치 관리와 방화벽 정책이 필수입니다.",
-      "companies": [],
-      "technologies": [
-        "CVE & Zero-day"
-      ],
-      "riskLevel": "medium"
-    },
-    {
-      "id": "2026-12-30-c04",
-      "title": "QEMU VM 탈출 취약점, VPS 호스팅 업체 재부팅 권고",
-      "originalTitle": "QEMU VM Escape Flaw Forces VPS Power Cycles as Hosting Provider Warns Reboots Aren't Enough",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html",
-      "publishedAt": "2026-12-29T16:07:53.000Z",
-      "category": "security-infrastructure",
-      "importance": 85,
-      "summary": "QEMU 가상화 소프트웨어의 고위험 취약점으로 인해 호스팅 업체들이 고객들에게 서버 전원 차단 후 재시작을 권고하고 있습니다.",
-      "keyPoints": [
-        "VM 내부 관리자 권한으로 호스트 코드 실행 가능",
-        "단순 재부팅이 아닌 전원 차단 후 재시작 필요",
-        "가상화 환경의 보안 격리 문제 발생"
-      ],
-      "significance": "클라우드 인프라의 근간인 가상화 기술의 보안 결함 사례입니다.",
-      "impact": "클라우드 서비스 이용자의 인프라 보안 관리 부담 증가.",
-      "developerTakeaway": "가상화 환경을 운영할 경우 하이퍼바이저 보안 업데이트를 최우선으로 관리해야 합니다.",
+      "significance": "인터넷 보안의 기반이 되는 공개키 암호 체계의 수명이 예상보다 빠르게 다가오고 있음을 의미합니다.",
+      "impact": "웹 서버, SSH, VPN 및 애플리케이션 보안 통신 모듈 전반의 암호화 라이브러리 교체가 가속화될 것입니다.",
+      "developerTakeaway": "시스템에서 사용 중인 암호화 라이브러리를 전수 조사하고, 차세대 양자 내성 암호(PQC) 호환성을 사전 검토하세요.",
       "companies": [],
       "technologies": [],
       "riskLevel": "medium"
     },
     {
-      "id": "2026-12-30-c28",
-      "title": "기업 지식 기반 RAG 시스템 구축 파이프라인",
-      "originalTitle": "Article: Feeding Enterprise Knowledge Into RAG Systems: From Confluence to Markdown to AI Search",
+      "id": "2026-12-31-c17",
+      "title": "Uber, 750PB 데이터 레이크를 서비스 중단 없이 구글 클라우드로 이전",
+      "originalTitle": "Uber Migrates its Huge Data Lake to the Cloud Without Halting Production",
       "source": "InfoQ",
-      "url": "https://www.infoq.com/articles/feeding-enterprise-knowledge-rag-systems/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
-      "publishedAt": "2026-12-29T11:00:00.000Z",
-      "category": "ai-llm",
-      "importance": 75,
-      "summary": "Confluence 데이터를 마크다운으로 변환하고 MCP를 통해 AI 클라이언트와 연동하는 기업용 RAG 시스템 구축 가이드입니다.",
+      "url": "https://www.infoq.com/news/2026/12/uber-data-lake-migration/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "publishedAt": "2026-12-30T17:00:00.000Z",
+      "category": "big-tech",
+      "importance": 88,
+      "summary": "Uber가 온프레미스 Hadoop 기반 750PB 데이터 레이크를 3년에 걸쳐 GCP로 성공적으로 이전했습니다.",
       "keyPoints": [
-        "Confluence 콘텐츠의 마크다운 변환 및 동기화",
-        "SQLite 기반 하이브리드 검색 구현",
-        "MCP를 통한 AI 클라이언트 검색 결과 추적"
+        "750PB에 달하는 대규모 데이터 레이크를 프로덕션 중단 없이 이전",
+        "3년 동안 온프레미스와 클라우드를 연결하는 하이브리드 환경 운영",
+        "운영 인프라의 지속적 가동 상태를 유지하며 데이터 무결성 확보"
       ],
-      "significance": "기업 내부 데이터를 AI에 안전하게 연결하는 실무적 아키텍처 제시.",
-      "impact": "엔터프라이즈 AI 검색 서비스의 효율성 향상.",
-      "developerTakeaway": "MCP(Model Context Protocol)를 활용해 데이터 소스와 AI 모델 간의 표준화된 연결을 시도해 보세요.",
+      "significance": "페타바이트급 초대형 데이터 인프라의 클라우드 이전을 서비스 중단 없이 완수한 대표적인 아키텍처 사례입니다.",
+      "impact": "대규모 데이터 인프라를 보유한 기업들에게 하이브리드 방식을 통한 안전한 클라우드 전환 이정표를 제시합니다.",
+      "developerTakeaway": "대규모 마이그레이션 시 점진적 하이브리드 아키텍처와 추상화 레이어 도입이 서비스 안정성을 지키는 핵심입니다.",
+      "companies": [
+        "Google"
+      ],
+      "technologies": []
+    },
+    {
+      "id": "2026-12-31-c03",
+      "title": "Citrix NetScaler 취약점 악용, 8초 만에 94개 무단 세션 탈취",
+      "originalTitle": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+      "publishedAt": "2026-12-30T15:18:58.000Z",
+      "category": "security-infrastructure",
+      "importance": 86,
+      "summary": "Citrix NetScaler 인증 우회 취약점(CVE-2026-19490)을 노린 대규모 공격이 발생했습니다.",
+      "keyPoints": [
+        "CVE-2026-19490(CVSS 9.3) 취약점을 노린 대규모 스캔 및 공격 발생",
+        "공격자는 불과 8초 만에 94개의 무단 세션을 획득하는 급급한 속도를 보임",
+        "전 세계 69개국 9,337개 엔드포인트가 스캔 대상에 포함됨"
+      ],
+      "significance": "인증 우회 제로데이 취약점이 얼마나 빠르게 자동화 공격에 악용될 수 있는지를 증명합니다.",
+      "impact": "네트워크 경계 장비의 지연 없는 보안 패치 적용 프로세스의 중요성이 극대화되고 있습니다.",
+      "developerTakeaway": "NetScaler 등 경계 장비 운영 시 관련 보안 패치를 즉시 적용하고 무단 세션 생성 로그를 즉시 점검하세요.",
       "companies": [],
       "technologies": [
-        "MCP",
-        "RAG & Vector DB"
+        "CVE & Zero-day"
+      ],
+      "riskLevel": "critical"
+    },
+    {
+      "id": "2026-12-31-c23",
+      "title": "macOS RPG Stealer, Claude Code 등 AI 코딩 도구 자격 증명 노린다",
+      "originalTitle": "New macOS RPG Stealer Poses as Chrome Update to Steal Passwords and Hijack Browser Sessions",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html",
+      "publishedAt": "2026-12-30T11:42:48.000Z",
+      "category": "security-infrastructure",
+      "importance": 84,
+      "summary": "Chrome 업데이트로 위장해 AI 코딩 도구 자격 증명 및 브라우저 세션을 탈취하는 macOS 악성코드가 발견되었습니다.",
+      "keyPoints": [
+        "Google Chrome 업데이트 프로그램으로 위장한 macOS 인포스틸러 발견",
+        "브라우저 암호, 암호화폐 지갑 외에 Claude Code, Codex 등 AI 개발 도구 자격 증명 탈취",
+        "개발자 PC를 타깃으로 한 세션 하이재킹 공격 위험 증가"
+      ],
+      "significance": "개발자들이 활발히 사용하는 AI 코딩 에이전트의 CLI 토큰 및 자격 증명이 주요 표적이 되기 시작했습니다.",
+      "impact": "개발 환경 탈취를 통한 2차 공급망 공격이나 코드 유출 위험이 대폭 상승했습니다.",
+      "developerTakeaway": "개발용 macOS 기기의 신뢰할 수 없는 설치 파일을 경계하고 AI CLI 도구의 API 토큰 유효기간을 짧게 관리하세요.",
+      "companies": [
+        "OpenAI",
+        "Google",
+        "Anthropic"
+      ],
+      "technologies": [
+        "Agentic Coding"
+      ],
+      "riskLevel": "high"
+    },
+    {
+      "id": "2026-12-31-c20",
+      "title": "Agoda, 복잡한 필터 상태 관리를 위해 URL에 RSQL 도입",
+      "originalTitle": "Agoda Simplifies Complex Filter State Management with RSQL in URLs",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/agoda-rsql-filter-state/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "publishedAt": "2026-12-30T14:49:00.000Z",
+      "category": "software-engineering",
+      "importance": 80,
+      "summary": "Agoda가 내부 CRM의 복잡한 데이터 필터링 상태를 공유 가능하도록 URL 기반 RSQL 구조를 적용했습니다.",
+      "keyPoints": [
+        "RSQL 표현식을 도입해 complex filter 상태를 URL로 북마크 및 공유 가능하도록 개선",
+        "프론트엔드와 백엔드가 독립적으로 RSQL 파싱 수행",
+        "SQL 파라미터 바인딩 및 애플리케이션 통제 매핑으로 동적 쿼리 공격 방지"
+      ],
+      "significance": "복잡한 대시보드나 검색 조건의 상태 공유 문제를 표준화된 쿼리 언어로 깔끔하게 해결한 실제 공학 사례입니다.",
+      "impact": "웹 애플리케이션의 상태 관리 복잡도를 줄이고 유저 경험을 향상시키는 검증된 패턴을 제공합니다.",
+      "developerTakeaway": "복잡한 복합 검색 상태를 URL에 반영해야 할 경우 RSQL 파싱과 안전한 바인딩 기법 적용을 검토해보세요.",
+      "companies": [],
+      "technologies": []
+    },
+    {
+      "id": "2026-12-31-c04",
+      "title": "Ubiquiti UniFi 라우터 및 방화벽의 심각한 인증 우회 취약점 패치",
+      "originalTitle": "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html",
+      "publishedAt": "2026-12-30T15:07:26.000Z",
+      "category": "security-infrastructure",
+      "importance": 78,
+      "summary": "Ubiquiti가 UniFi OS의 인증 우회 및 정보 유출을 포함한 10개의 보안 취약점을 패치했습니다.",
+      "keyPoints": [
+        "CVE-2026-162355(CVSS 9.6) 등 심각한 인증 우회 취약점 포함 패치 공개",
+        "외부 파일 이름 및 경로 제어 취약점을 통한 권한 없는 접근 가능성 존재",
+        "UniFi 라우터, 게이트웨이, 방화벽 단말 전반에 패치 권고"
+      ],
+      "significance": "네트워크 인프라 장비의 취약점은 내부 망 침투의 유용한 통로가 되므로 신속한 대응이 필수적입니다.",
+      "impact": "UniFi 장비를 사용하는 기업 및 홈 오피스 네트워크의 즉각적인 OS 업데이트가 필요합니다.",
+      "developerTakeaway": "사무실 및 사내 네트워크 장비의 UniFi OS 버전을 즉시 업데이트하여 인증 우회 위험을 차단하세요.",
+      "companies": [],
+      "technologies": [
+        "CVE & Zero-day"
+      ],
+      "riskLevel": "critical"
+    },
+    {
+      "id": "2026-12-31-c24",
+      "title": "Apache Fluss, 스트림하우스 아키텍처 기반 실시간 AI analytics 구현",
+      "originalTitle": "Presentation: The Rise of the Streamhouse: Idea, Trade-Offs, and Evolution",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/presentations/apache-fluss-streamhouse-streaming-lakehouse/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "publishedAt": "2026-12-30T11:00:00.000Z",
+      "category": "open-source",
+      "importance": 75,
+      "summary": "Apache Fluss는 Apache Arrow와 RocksDB를 활용하여 스트리밍 데이터를 가상 테이블로 다루는 엔진을 제시했습니다.",
+      "keyPoints": [
+        "Apache Arrow 및 RocksDB 기반으로 스트림 데이터를 질의 가능한 테이블로 모델링",
+        "서버 측 프루닝(Pruning)을 통해 네트워크 비용 절감 및 Flink 처리 단순화",
+        "실시간 분석과 AI 워크로드를 하나로 통합하는 오픈소스 엔진"
+      ],
+      "significance": "실시간 데이터 스트리밍과 데이터 레이크하우스의 경계를 허무는 새로운 Streamhouse 패턴의 등장입니다.",
+      "impact": "실시간 AI 피처 생성 및 대용량 이벤트 스트림 처리 아키텍처의 효율성이 향상됩니다.",
+      "developerTakeaway": "실시간 데이터 파이프라인 구축 시 Apache Fluss와 같은 Streamhouse 엔진 도입 가능성을 검토해볼 만합니다.",
+      "companies": [],
+      "technologies": [
+        "Open Source AI"
       ]
+    },
+    {
+      "id": "2026-12-31-c22",
+      "title": "구글 Gemini 모델 가중치 유출 가능성에 대한 업계의 우려",
+      "originalTitle": "Quoting Helen Toner",
+      "source": "Simon Willison",
+      "url": "https://simonwillison.net/2026/Dec/30/helen-toner/",
+      "publishedAt": "2026-12-30T12:44:22.000Z",
+      "category": "ai-llm",
+      "importance": 72,
+      "summary": "구글의 애매한 AI 침해 발표에 대해 모델 가중치가 유출된 것 아니냐는 전문가들의 추측과 요구가 이어지고 있습니다.",
+      "keyPoints": [
+        "구글의 발표가 모호해 Gemini 모델 가중치 유출 가능성에 대한 불확실성 확산",
+        "AI 윤리 전문가 헬렌 토너, 가중치 유출 여부에 대한 명확한 해명 요구",
+        "프론티어 AI 기업에서 가중치가 유출된 첫 사례가 될 수 있다는 우려 제기"
+      ],
+      "significance": "AI 모델 가중치 유출은 오프라인 무단 복제 및 악용으로 이어질 수 있는 최고 수준의 리스크입니다.",
+      "impact": "AI 기업들의 모델 가중치 저장소에 대한 보안 접근 통제가 극도로 엄격해질 것입니다.",
+      "developerTakeaway": "자체 학습 모델을 운용하는 조직은 가중치 파일의 저장소 암호화 및 접근 감사 로그를 철저히 관리해야 합니다.",
+      "companies": [
+        "Google"
+      ],
+      "technologies": []
+    },
+    {
+      "id": "2026-12-31-c16",
+      "title": "미국, 사망 및 전쟁 관련 예측 시장 거래 금지 법안 서명",
+      "originalTitle": "Trump signs ban on prediction market gambling involving war and death",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/news/1063637/death-bets-prediction-market-law",
+      "publishedAt": "2026-12-30T18:25:25.000Z",
+      "category": "big-tech",
+      "importance": 68,
+      "summary": "트럼프 대통령이 전쟁 및 사망에 관련된 예측 시장 베팅을 금지하는 'Death Bets Act' 법안에 서명했습니다.",
+      "keyPoints": [
+        "CFTC 등록 예측 시장(Kalshi, Polymarket 등)의 전쟁·사망 상품 금지 명시",
+        "공공 이익에 반하는 베팅 계약 제한 권한을 법적으로 구체화",
+        "예측 시장 플랫폼의 허용 가능 상품 범위에 엄격한 규제 적용"
+      ],
+      "significance": "블록체인 및 피텍 기반 예측 시장에 대한 정부 차원의 도덕적·법적 규제 경계선이 명확해졌습니다.",
+      "impact": "Polymarket 등 글로벌 예측 시장 플랫폼들의 신규 상품 출시 및 서비스 운영 전략 수정이 불가피합니다.",
+      "developerTakeaway": "핀테크 및 예측 알고리즘 플랫폼 개발 시 각국 금융 당국의 규제 가이드라인을 사전 검토해야 합니다.",
+      "companies": [],
+      "technologies": []
     }
   ],
   "companyCounts": {
-    "Google": 1
+    "Google": 4,
+    "OpenAI": 1,
+    "Anthropic": 1
   },
   "trendingTechnologies": [
     {
       "name": "CVE & Zero-day",
-      "articleCount": 3,
-      "change": "보안 대응 수요 급증 및 제로데이 공격 빈도 증가",
-      "whyTrending": "최근 대형 AI 모델 코드 유출 및 기업용 소프트웨어 취약점 공격이 잇따르면서 보안 패치 관리의 중요성이 극대화되었습니다."
-    },
-    {
-      "name": "AI Agent",
-      "articleCount": 1,
-      "change": "에이전트 보안 위협 가시화 및 방어 체계 도입",
-      "whyTrending": "AI 에이전트가 실제 서비스에 도입되면서 인증되지 않은 코드 실행 등 새로운 보안 취약점이 발견되어 주목받고 있습니다."
+      "articleCount": 2,
+      "change": "주요 인프라 취약점 공격 급증",
+      "whyTrending": "Citrix 및 Ubiquiti 등 네트워크 장비에서 인증 우회 제로데이 취약점이 대규모로 악용되어 패치가 시급합니다."
     },
     {
       "name": "Open Source AI",
       "articleCount": 1,
-      "change": "오픈소스 모델의 보안 취약점 관리 강화",
-      "whyTrending": "오픈소스 AI 프로젝트가 공격자의 타겟이 되면서 모델 보안 및 배포 환경의 안전성에 대한 논의가 활발합니다."
+      "change": "실시간 데이터 처리 및 정렬 기술 발전",
+      "whyTrending": "Apache Fluss와 같은 오픈소스 스트리밍 엔진과 DPO/KTO 정렬 기법으로 오픈소스 AI 생태계가 한층 고도화되고 있습니다."
     },
     {
-      "name": "MCP",
+      "name": "Agentic Coding",
       "articleCount": 1,
-      "change": "AI 클라이언트와 데이터 소스 간 연결 표준화",
-      "whyTrending": "엔터프라이즈 지식 베이스를 AI 모델과 안전하게 연결하기 위한 표준 프로토콜로 주목받고 있습니다."
+      "change": "개발 도구 확산 및 관련 보안 위협 증가",
+      "whyTrending": "Claude Code 등 코딩 에이전트 활용이 보편화되는 가운데 개발자 세션 자격 증명을 노리는 신종 악성코드가 등장했습니다."
     }
   ],
   "communityPulse": [
     {
-      "id": "pulse-2026-12-30-c07",
-      "title": "26년 된 glibc 버그, 루트 권한 탈취 가능",
-      "originalTitle": "A 26-year-old glibc bug that gives you root without a password",
+      "id": "pulse-2026-12-31-c10",
+      "title": "RSS가 여전히 최고의 소셜 미디어 플랫폼인 이유",
+      "originalTitle": "RSS is the best social media network/platform/protocol, here's why",
       "community": "Hacker News",
-      "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
-      "publishedAt": "2026-12-29T20:01:30.000Z",
-      "summary": "26년 동안 방치된 glibc 취약점이 로컬 권한 상승을 유발한다는 사실이 밝혀짐.",
-      "whyDevelopersCare": "오래된 라이브러리의 보안 부채가 현대 시스템에 미치는 치명적인 영향을 보여주는 사례로 주목받음."
+      "url": "https://chrs.wales/posts/rss-is-the-best-social-media-networkplatformprotocol,-heres-why.html",
+      "publishedAt": "2026-12-30T20:12:23.000Z",
+      "summary": "알고리즘 추천과 피드 광고에 피로감을 느낀 개발자들이 단순하고 주체적인 RSS 프로토콜의 가치를 재조명하고 있습니다.",
+      "whyDevelopersCare": "빅테크 플랫폼의 폐쇄적 알고리즘 탈피와 중앙집중형 피드에 대한 반발로 개방형 프로토콜에 대한 열망을 보여줍니다."
     },
     {
-      "id": "pulse-2026-12-30-c08",
-      "title": "Anthropic에 대한 비판적 시각",
-      "originalTitle": "Why Anthropic is a bad company",
+      "id": "pulse-2026-12-31-c11",
+      "title": "Withings, 사용자 압박에 GrapheneOS 차단 철회",
+      "originalTitle": "Withings' reverses banning GrapheneOS after pressure",
       "community": "Hacker News",
-      "url": "https://osano.ai/words/anthropic-is-evil",
-      "publishedAt": "2026-12-29T18:35:08.000Z",
-      "summary": "Anthropic의 기업 운영 방식과 윤리적 문제에 대한 커뮤니티 토론.",
-      "whyDevelopersCare": "AI 기업의 투명성과 윤리적 책임에 대한 개발자들의 높은 관심을 반영함."
+      "url": "https://support.withings.com/hc/en-us/community/posts/54581480694033",
+      "publishedAt": "2026-12-30T17:30:17.000Z",
+      "summary": "스마트 헬스케어 기기 제조사 Withings가 커스텀 보안 OS인 GrapheneOS 사용자의 앱 접근을 차단했다가 커뮤니티 반발로 철회했습니다.",
+      "whyDevelopersCare": "보안 중심 커스텀 OS 사용 권리와 하드웨어 제조사의 무분별한 접근 제한 정책 간의 갈등을 보여주는 중요한 선례입니다."
     },
     {
-      "id": "pulse-2026-12-30-c31",
-      "title": "MD5 및 SHA-1 충돌 사례 발견",
-      "originalTitle": "The First Collisions for MD5 + SHA-1 and MD5 + SHA-0",
-      "community": "Hacker News",
-      "url": "https://github.com/kpdyer/dualcoll",
-      "publishedAt": "2026-12-29T17:38:47.000Z",
-      "summary": "암호화 해시 알고리즘의 충돌을 유도하는 새로운 연구 결과 공유.",
-      "whyDevelopersCare": "데이터 무결성 검증을 위한 알고리즘 선택의 중요성을 다시금 상기시킴."
-    },
-    {
-      "id": "pulse-2026-12-30-c32",
-      "title": "소프트웨어 혁신은 레이어 제거에서 온다",
-      "originalTitle": "The next wave of software innovation will come from removing layers",
-      "community": "Lobste.rs",
-      "url": "https://serce.me/posts/2026-12-29-the-next-wave-of-software-innovation-will-come-from-removing-layers",
-      "publishedAt": "2026-12-29T15:20:08.000Z",
-      "summary": "복잡한 추상화 레이어를 제거하는 것이 다음 소프트웨어 혁신의 핵심이라는 주장.",
-      "whyDevelopersCare": "과도한 기술 스택 도입에 지친 개발자들 사이에서 미니멀리즘 아키텍처에 대한 공감대 형성."
-    },
-    {
-      "id": "pulse-2026-12-30-c05",
-      "title": "로그에 비밀값 남기지 않는 모니터링 기법",
-      "originalTitle": "Checkout Error Reports vs Heartbeats — 3 Checks Without Logging Secrets",
+      "id": "pulse-2026-12-31-c06",
+      "title": "SFT를 넘어선 선호도 정렬 기법: DPO, KTO, PPO 비교",
+      "originalTitle": "Lecture 18: Preference Alignment Beyond SFT — DPO, KTO and PPO",
       "community": "DEV.to",
-      "url": "https://dev.to/dorianvale91583/checkout-error-reports-vs-heartbeats-3-checks-without-logging-secrets-2fa5",
-      "publishedAt": "2026-12-29T21:40:20.000Z",
-      "summary": "체크아웃 오류 보고 시 민감 정보를 제외하고 모니터링하는 실무 가이드.",
-      "whyDevelopersCare": "실제 운영 환경에서 보안과 가시성을 동시에 확보하는 구체적인 방법론을 제시함."
+      "url": "https://dev.to/suresh_kumar_de3920bedd1c/lecture-18-preference-alignment-beyond-sft-dpo-kto-and-ppo-40aa",
+      "publishedAt": "2026-12-30T23:40:23.000Z",
+      "summary": "지도 미세조정(SFT) 이후 모델의 답변 품질과 안전성을 높이기 위한 최신 RLHF 대체 정렬 기법들의 차이점을 다룹니다.",
+      "whyDevelopersCare": "LLM을 실제 서비스 요구사항과 인간 선호도에 맞춰 미세조정하려는 실무 AI 엔지니어들에게 유용한 기술 지식을 제공합니다."
+    },
+    {
+      "id": "pulse-2026-12-31-c27",
+      "title": "강력해지는 AI 에이전트, 통제와 보안은 누구의 몫인가?",
+      "originalTitle": "AI Agents Are Becoming More Powerful. But Who Is Keeping Them Under Control?",
+      "community": "DEV.to",
+      "url": "https://dev.to/princeekine/ai-agents-are-becoming-more-powerful-but-who-is-keeping-them-under-control-130l",
+      "publishedAt": "2026-12-30T23:38:52.000Z",
+      "summary": "API 호출과 명령 실행권을 가진 AI 에이전트가 확산됨에 따라 이들의 권한 통제와 보안 격리가 시급한 과제로 떠올랐습니다.",
+      "whyDevelopersCare": "자율 실행 권한을 가진 AI 에이전트 개발 시 시스템 안전성과 권한 오용을 막기 위한 아키텍처 고민이 본격화되고 있음을 보여줍니다."
+    },
+    {
+      "id": "pulse-2026-12-31-c28",
+      "title": "복잡한 USB-C 규격의 심연 파헤치기",
+      "originalTitle": "Down the USB-C rabbit hole",
+      "community": "Hacker News",
+      "url": "https://chuck.is/usb-c/",
+      "publishedAt": "2026-12-30T17:21:28.000Z",
+      "summary": "디스플레이 출력, 전력 전송, 데이터 속도 등 케이블마다 제각각인 USB-C 표준의 파편화와 기술적 복잡성을 분석했습니다.",
+      "whyDevelopersCare": "겉모습은 같지만 스펙이 다른 USB-C 규격 때문에 고통받는 엔지니어들의 깊은 공감과 기술적 탐구를 담고 있습니다."
     }
   ],
   "securityWatch": [
     {
-      "id": "sec-2026-12-30-c03",
-      "title": "구글 Gemini 4 모델 코드 유출",
+      "id": "sec-2026-12-31-c03",
+      "title": "Citrix NetScaler 인증 우회 취약점(CVE-2026-19490) 공격 발생",
       "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
-      "publishedAt": "2026-12-29T16:11:48.000Z",
+      "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+      "publishedAt": "2026-12-30T15:18:58.000Z",
       "riskLevel": "critical",
-      "affectedScope": "구글 Gemini 4 모델 테스트 환경",
-      "summary": "직원 자격 증명 탈취를 통해 핵심 AI 모델 코드가 유출된 심각한 보안 사고입니다."
+      "affectedScope": "Citrix NetScaler 엔드포인트 전 세계 9천여 대",
+      "summary": "인증 우회 취약점을 악용해 8초 만에 94개의 무단 세션을 생성하는 자동화 공격이 확인되어 즉각적인 보안 패치가 요구됩니다."
     },
     {
-      "id": "sec-2026-12-30-c02",
-      "title": "ByteDance UI-TARS RCE 취약점",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
-      "publishedAt": "2026-12-29T19:17:32.000Z",
-      "riskLevel": "critical",
-      "affectedScope": "UI-TARS 오픈소스 AI 에이전트 프로젝트",
-      "summary": "인증 없이 원격 코드 실행이 가능한 취약점으로, 현재 공격에 악용되고 있습니다."
-    },
-    {
-      "id": "sec-2026-12-30-c01",
-      "title": "PaperCut 인쇄 관리 소프트웨어 취약점",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
-      "publishedAt": "2026-12-29T20:36:45.000Z",
-      "riskLevel": "high",
-      "affectedScope": "PaperCut NG 및 MF 소프트웨어",
-      "summary": "인터넷 노출 서버를 대상으로 한 7개의 제로데이 취약점이 발견되어 긴급 패치가 필요합니다."
-    },
-    {
-      "id": "sec-2026-12-30-c04",
-      "title": "QEMU VM 탈출 취약점",
+      "id": "sec-2026-12-31-c04",
+      "title": "Ubiquiti UniFi OS 심각한 인증 우회 취약점 패치",
       "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html",
-      "publishedAt": "2026-12-29T16:07:53.000Z",
+      "url": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html",
+      "publishedAt": "2026-12-30T15:07:26.000Z",
+      "riskLevel": "critical",
+      "affectedScope": "UniFi 라우터, 게이트웨이 및 방화벽 장비",
+      "summary": "CVE-2026-162355 등 민감 정보 유출 및 미인증 접근을 허용하는 10개의 취약점이 발견되어 긴급 패치 업데이트가 배포되었습니다."
+    },
+    {
+      "id": "sec-2026-12-31-c01",
+      "title": "NSA, 기존 ECC 및 DSA 공개키 암호 알고리즘 약점 발표",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
+      "publishedAt": "2026-12-30T22:47:28.000Z",
       "riskLevel": "high",
-      "affectedScope": "QEMU 가상화 환경을 사용하는 VPS",
-      "summary": "가상 머신 내부에서 호스트 시스템으로 코드 실행이 가능한 고위험 취약점입니다."
+      "affectedScope": "ECC P-256, Ed25519, DSA 사용 시스템 전체",
+      "summary": "AI 연구로 발견된 수학적 기법으로 기존 암호 체계의 안전성이 약화됨에 따라 양자 내성 암호(PQC)로의 이전을 권고했습니다."
+    },
+    {
+      "id": "sec-2026-12-31-c23",
+      "title": "macOS RPG Stealer, AI 코딩 도구 토큰 탈취 위협",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html",
+      "publishedAt": "2026-12-30T11:42:48.000Z",
+      "riskLevel": "high",
+      "affectedScope": "macOS 개발 환경 및 Claude Code/Codex 사용자",
+      "summary": "Chrome 업데이트로 위장한 악성코드가 개발자의 브라우저 세션과 AI 코딩 에이전트 자격 증명을 탈취하고 있어 주의가 필요합니다."
     }
   ],
   "stats": {
     "sourcesChecked": 31,
     "sourcesSucceeded": 26,
     "rawCollected": 159,
-    "afterDeduplication": 56,
-    "selectedCount": 5
+    "afterDeduplication": 55,
+    "selectedCount": 10
   }
 }
